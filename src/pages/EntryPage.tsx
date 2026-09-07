@@ -1,6 +1,12 @@
 import { useEffect, type ReactNode } from "react";
 import { useParams, useLocation } from "react-router-dom";
-import { getEntry, getTrack, sections, type EntryKind } from "@/data/types";
+import {
+  getEntry,
+  getTrack,
+  resolveEntryTrack,
+  sections,
+  type EntryKind,
+} from "@/data/types";
 import { useTrack } from "@/context/TrackContext";
 import NotFoundPage from "./NotFoundPage";
 import Container from "@/components/Container";
@@ -53,22 +59,25 @@ export default function EntryPage() {
   const kind: EntryKind = pathname.startsWith("/experience")
     ? "experience"
     : "project";
-  const { setTrack } = useTrack();
+  const { track, setTrack } = useTrack();
 
   const entry = id ? getEntry(kind, id) : undefined;
 
   // Arriving from a shared link — or from the other track's listing —
-  // should leave the site showing the track this entry belongs to, so
-  // the header toggle and the breadcrumb's listing agree with it.
-  const entryTrack = entry?.track;
+  // should leave the site showing a track this entry belongs to, so
+  // the header toggle and the breadcrumb's listing agree with it. An
+  // entry that lives in both tracks keeps whichever one is already
+  // active, so opening it never moves the visitor out of the listing
+  // they came from.
+  const resolvedTrack = entry ? resolveEntryTrack(entry, track) : undefined;
   useEffect(() => {
-    if (entryTrack) setTrack(entryTrack);
-  }, [entryTrack, setTrack]);
+    if (resolvedTrack) setTrack(resolvedTrack);
+  }, [resolvedTrack, setTrack]);
 
   if (!entry) return <NotFoundPage />;
 
   const listingHref = kind === "experience" ? "/experience" : "/projects";
-  const trackSections = getTrack(entry.track)?.sections ?? sections;
+  const trackSections = getTrack(resolvedTrack ?? entry.tracks[0])?.sections ?? sections;
   const listingLabel =
     kind === "experience"
       ? trackSections.experience.title

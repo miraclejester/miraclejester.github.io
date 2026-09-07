@@ -257,7 +257,7 @@
       "whatILearned": "Working at Prodigy across battle, store, and monetization teams produced a developer who is comfortable with the full weight of live-service production: QA handoffs, cross-team coordination, product constraints, and shipping to a real audience where regressions have consequences. The web-native stack (PixiJS, TypeScript, React) meant game development patterns had to coexist with web engineering discipline, a combination that broadened technical range considerably.",
       "featured": true,
       "order": 0,
-      "track": "web"
+      "tracks": ["web", "game"]
     },
     {
       "id": "illuminia-studios",
@@ -344,7 +344,7 @@
       "whatILearned": "Illuminia was the first startup experience with fast-paced development, direct trade-offs against deadlines, and the reality that a technically solid product can still be halted by funding rather than quality. It reinforced existing Unity expertise and introduced the practical discipline of shipping to multiple mobile storefronts simultaneously.",
       "featured": true,
       "order": 1,
-      "track": "game"
+      "tracks": ["game"]
     },
     {
       "id": "learn-safari",
@@ -439,10 +439,106 @@
       "whatILearned": "Learn Safari was my first professional role in game development. It established the habits that I carry through all later work: estimating deliverables, collaborating within a team under production constraints, and building the kind of Unity debugging and optimization fluency that only comes from shipping real software. The minigame architecture of self-contained modules that interface cleanly with the main game became an early model for thinking about system boundaries.",
       "featured": true,
       "order": 2,
-      "track": "game"
+      "tracks": ["game"]
     }
   ],
   "projects": [
+    {
+      "id": "chip8-emulator",
+      "kind": "project",
+      "title": "CHIP-8 Emulator",
+      "role": "Sole Developer",
+      "tagline": "A CHIP-8 interpreter written in C++20 with SDL2, running as a native desktop build and in the browser through WebAssembly.",
+      "summary": "A cycle-faithful CHIP-8 virtual machine in C++20: all 35 opcodes, XOR sprite drawing with collision detection, 60Hz timers and a square-wave beeper. One source tree builds natively against SDL2 and to WebAssembly via Emscripten, where a TypeScript front end wraps it in a ROM picker and keypad reference.",
+      "description": [
+        "A complete CHIP-8 interpreter: fetch-decode-execute over the full 35-instruction set, a 4KB memory map with the font sprites loaded at the conventional offset, 16 general-purpose registers, the index register and stack, and delay and sound timers ticking at 60Hz independently of the instruction clock. The display is the original 64x32 monochrome framebuffer, drawn with XOR sprite blitting and the VF collision flag that CHIP-8 games depend on.",
+        "The emulator core is deliberately platform-free. SDL2 sits behind a thin platform layer that owns the window, texture upload, keyboard mapping and a square-wave beeper driven by the sound timer, so the same core drives a desktop binary and a browser build. The web target compiles through Emscripten from the same CMake project, behind an if(EMSCRIPTEN) branch, and hands its framebuffer to WebGL.",
+        "Where the CHIP-8 specification is genuinely ambiguous, the interpreter follows modern SUPER-CHIP behaviour: 8XY6 and 8XYE shift VX in place, FX55 and FX65 leave the index register unmodified, and BNNN jumps to NNN + VX. Those choices are verified against Timendus' CHIP-8 test suite, which is bundled alongside Brix, Breakout and a particle demo in the ROM picker.",
+        "The browser front end is TypeScript on Vite: it loads the WebAssembly module, exposes the bundled ROMs plus a file picker for your own, and documents the hex keypad mapping. Pushes to master build and deploy it to GitHub Pages through a GitHub Actions workflow."
+      ],
+      "genre": "Emulator",
+      "engineFamily": "other",
+      "status": "released",
+      "statusLabel": "Released",
+      "dateLabel": "September 2026",
+      "sortDate": "2026-09",
+      "year": 2026,
+      "platforms": [
+        "Web",
+        "Desktop"
+      ],
+      "techStack": [
+        "C++20",
+        "SDL2",
+        "WebAssembly",
+        "Emscripten",
+        "TypeScript",
+        "Vite",
+        "CMake"
+      ],
+      "highlights": [
+        "Full 35-instruction CHIP-8 interpreter in C++20, with a 4KB memory map, 16 registers, stack, and delay and sound timers running at 60Hz independently of the ~700 instructions-per-second CPU clock",
+        "64x32 framebuffer drawn with XOR sprite blitting and the VF collision flag, kept in the emulator core so both the SDL2 and WebGL front ends render from the same state",
+        "Platform layer isolated behind a thin interface, so one source tree builds a native SDL2 binary and an Emscripten WebAssembly target from the same CMake project",
+        "Ambiguous opcodes (8XY6, 8XYE, FX55, FX65, BNNN) implemented to modern SUPER-CHIP semantics and verified against the bundled CHIP-8 test suite",
+        "TypeScript and Vite front end that loads the WebAssembly module, offers bundled ROMs plus a local file loader, and deploys to GitHub Pages from a GitHub Actions workflow"
+      ],
+      "features": [
+        "Playable in the browser with no install, or as a native desktop build",
+        "Bundled ROMs including Brix, Breakout, a particle demo, and the CHIP-8 test suite",
+        "Load your own .ch8 ROM from disk",
+        "16-key hex keypad mapped onto the left of a QWERTY keyboard, documented on the page",
+        "Square-wave beeper driven by the sound timer"
+      ],
+      "jam": null,
+      "team": {
+        "composition": "Solo",
+        "credits": [
+          {
+            "name": "Jose Montenegro",
+            "role": "Sole Developer",
+            "url": null
+          }
+        ]
+      },
+      "media": {
+        "hero": {
+          "src": "/media/projects/chip8-emulator/hero.webp",
+          "alt": "CHIP-8 Emulator: Brix running, with the brick wall, score, and paddle on the 64x32 display"
+        },
+        "screenshots": [
+          {
+            "src": "/media/projects/chip8-emulator/s1.webp",
+            "alt": "The browser front end: ROM picker, local file loader, and the hex keypad mapped onto a QWERTY keyboard"
+          },
+          {
+            "src": "/media/projects/chip8-emulator/s2.webp",
+            "alt": "Brix in play: six rows of bricks, the score counter, and the paddle at the bottom of the screen"
+          },
+          {
+            "src": "/media/projects/chip8-emulator/s3.webp",
+            "alt": "The CHIP-8 test suite reporting every opcode group passing"
+          }
+        ],
+        "videos": []
+      },
+      "links": [
+        {
+          "label": "Play in browser",
+          "href": "https://miraclejester.github.io/chip8-emulator/",
+          "kind": "demo"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/miraclejester/chip8-emulator",
+          "kind": "github"
+        }
+      ],
+      "whatILearned": "Emulation is where a spec stops being a document and starts being a contract. The instruction set is small enough to hold in your head, but the interesting work is everywhere the spec is vague: which opcodes shift which register, whether the index register moves on a memory dump, how fast the CPU should run relative to the 60Hz timers. Test ROMs turned out to be the only honest way to settle those, and porting the same core to WebAssembly forced a clean split between the emulator and everything platform-shaped around it.",
+      "featured": true,
+      "order": 0,
+      "tracks": ["game", "web"]
+    },
     {
       "id": "drury-lane-damage",
       "kind": "project",
@@ -560,8 +656,8 @@
       ],
       "whatILearned": "Implementing the dialogue system taught me about the challenges in integrating sound with moving text, as well as timing the two together. The resulting system made in the jam period definitely has room for improvement, but it is a solid start that worked well in the final product. Re-using the architectural form of Akoya's node based system for cutscene exposed a weakness in it: since it has to use scene nodes, it can be prone to usability issues when including references to things outside the root of the sequence. This can be mitigated with more careful scene architecture or by transforming the system into a truly data-driven one where all the configuration lives on a single object",
       "featured": true,
-      "order": 0,
-      "track": "game"
+      "order": 1,
+      "tracks": ["game"]
     },
     {
       "id": "akoya-and-the-lost-pearl",
@@ -666,8 +762,8 @@
       ],
       "whatILearned": "Keeping state machine transitions explicit and data-driven paid off immediately when a new enemy type was needed two days before the deadline. FMOD is powerful but its Godot support was limited enough to block a web build entirely, which is worth factoring in early. Mid-jam tool migrations are a real risk: the Tiled-to-Godot switch was the right long-term call, but it should be a deliberate day-one task rather than absorbed as scope creep. The water shader was a first step into GLSL as there is more to build on there.",
       "featured": true,
-      "order": 1,
-      "track": "game"
+      "order": 2,
+      "tracks": ["game"]
     },
     {
       "id": "forgefront",
@@ -826,8 +922,8 @@
       ],
       "whatILearned": "Managing a large team under a one-week deadline is primarily a systems design problem: the game needs to be architected so that everyone can contribute in parallel without constant integration pain. The main lesson was that upfront system planning pays off disproportionately at this scale. Time invested on day one saves multiples later. The second half of the project was largely integration work, and the clearest takeaway is that more deliberate planning at the start would have made that phase significantly smoother. On the other hand, I was able to code a roguelike upgrade system that worked in a run-only setting as well as persistently, which was a great learning experience.",
       "featured": true,
-      "order": 2,
-      "track": "game"
+      "order": 3,
+      "tracks": ["game"]
     },
     {
       "id": "vizard",
@@ -938,8 +1034,8 @@
       ],
       "whatILearned": "This was the first project where design ownership was the primary creative responsibility. The data-driven architecture meant the terminal could be extended without touching code, which proved valuable when scope grew post-jam. Working on localization via Unity's table and Google Sheet pipeline added a practical production skill that carries into larger projects.",
       "featured": true,
-      "order": 3,
-      "track": "game"
+      "order": 4,
+      "tracks": ["game"]
     },
     {
       "id": "dragon-warrior-nes-clone",
@@ -1018,8 +1114,8 @@
       ],
       "whatILearned": "The MVC pattern for turn-based systems was the key engineering insight here: the view sends commands to the controller, the controller updates the model, and the model emits a flat list of battle events for the view to replay in sequence. This decoupling makes the system straightforward to extend and naturally supports a client-server split if needed. Writing 8-bit era shaders and UI code was a satisfying exercise in deliberate platform constraints.",
       "featured": true,
-      "order": 4,
-      "track": "game"
+      "order": 5,
+      "tracks": ["game"]
     },
     {
       "id": "cursed-ruby",
@@ -1146,8 +1242,8 @@
       ],
       "whatILearned": "This project is where Godot became a genuine tool rather than an experiment. State machines, physics, tilemaps and more settled into reusable patterns that survived the engine upgrade to Godot 4. Designing unconventional abilities led to level design challenges where I needed to provide compelling uses as well as making the abilities easy to understand. Moves that felt obvious to me as the programmer were invisible to fresh players until the environment forced experimentation.",
       "featured": true,
-      "order": 5,
-      "track": "game"
+      "order": 6,
+      "tracks": ["game"]
     },
     {
       "id": "jumping-jack",
@@ -1231,8 +1327,8 @@
       ],
       "whatILearned": "Remaking a classic is a useful design exercise precisely because you cannot take shortcuts: every mechanic has to be understood well enough to reproduce it accurately. Reverse-engineering how the original handled platform rows, enemy movement, and gap detection built an intuition for classic arcade design principles that is harder to acquire from reading about them.",
       "featured": true,
-      "order": 6,
-      "track": "game"
+      "order": 7,
+      "tracks": ["game"]
     },
     {
       "id": "princess-showdown",
@@ -1372,8 +1468,8 @@
       ],
       "whatILearned": "This project introduced several technical challenges tackled for the first time: skeletal 2D animation, virtual cameras, parallax backgrounds, and event sequencing for cutscenes that occur mid-gameplay. The on-the-fly ability switching also required careful state management to keep transitions clean and responsive. Writing a public postmortem after release added a layer of reflection that sharpened the ability to assess design decisions critically.",
       "featured": true,
-      "order": 7,
-      "track": "game"
+      "order": 8,
+      "tracks": ["game"]
     },
     {
       "id": "dinosaur-rain",
@@ -1475,8 +1571,8 @@
       ],
       "whatILearned": "A one-day jam demands a design that can be finished in one day. The main skill on display here is scope judgment: identifying a premise simple enough to build completely under the constraint, while still being coherent and fun. The team hit that target, which is the whole point of a short jam.",
       "featured": true,
-      "order": 8,
-      "track": "game"
+      "order": 9,
+      "tracks": ["game"]
     },
     {
       "id": "simple-qbert",
@@ -1559,8 +1655,8 @@
       ],
       "whatILearned": "Reverse-engineering a classic game forces you to understand its systems at a fundamental level. The isometric cube-hopping, enemy routing, and color state logic all had to be understood precisely to reproduce them correctly. Finishing well ahead of schedule demonstrated that thorough problem decomposition matters more than time budgeted, and the professional opportunity that followed reinforced that publicly sharing quality work opens doors.",
       "featured": true,
-      "order": 9,
-      "track": "game"
+      "order": 10,
+      "tracks": ["game"]
     },
     {
       "id": "hands-off",
@@ -1649,8 +1745,8 @@
       ],
       "whatILearned": "This was the first game jam experience at George Brown College. I learned that a simple, clearly scoped game can be built and shipped in one day if the design is disciplined from the start. Getting something complete and playable under that constraint is the whole goal.",
       "featured": true,
-      "order": 10,
-      "track": "game"
+      "order": 11,
+      "tracks": ["game"]
     },
     {
       "id": "chicken-feud",
@@ -1737,8 +1833,8 @@
       ],
       "whatILearned": "The design was heavily inspired by Tetris Attack, which meant studying how that kind of grid-based interface is constructed before building it. The most technically satisfying outcome was a resolution-independent puzzle layout which is a non-trivial UI engineering problem when the grid has to feel tight and precise.",
       "featured": true,
-      "order": 11,
-      "track": "game"
+      "order": 12,
+      "tracks": ["game"]
     },
     {
       "id": "stink-bomb-revenge",
@@ -1862,13 +1958,13 @@
       ],
       "whatILearned": "This was the first game jam experience. Working on-site with a team for three straight days under a hard deadline is a different discipline from solo or remote development. Communication is king, integration problems surface faster, and shipping something coherent requires constant alignment. The experience established the fundamentals of jam-paced teamwork that I carried into every subsequent jam.",
       "featured": true,
-      "order": 12,
-      "track": "game"
+      "order": 13,
+      "tracks": ["game"]
     },
     {
       "id": "so-club",
       "kind": "project",
-      "track": "web",
+      "tracks": ["web"],
       "title": "So Club",
       "role": "Sole Developer",
       "tagline": "A media club app for organizing what a group watches, reads, and plays together.",
@@ -1950,12 +2046,12 @@
       ],
       "whatILearned": "The interesting design problem was making the app generic over media types without over-abstracting it before a second provider existed. Putting a narrow MediaProvider interface in front of TMDB, and normalizing everything to a shared shape with a per-medium metadata field, keeps the group and backlog layers unaware of where a title came from.\n\nThe authorization work was the other half. Instead of scattering permission checks, every group-scoped page and server action runs the same role guard, and it deliberately distinguishes needing to sign in from the resource not existing for you, so a private group's existence never leaks through the response.",
       "featured": true,
-      "order": 13
+      "order": 14
     },
     {
       "id": "movie-watchlist",
       "kind": "project",
-      "track": "web",
+      "tracks": ["web"],
       "title": "Movie Watchlist",
       "role": "Sole Developer",
       "tagline": "Search a movie database and keep a personal watchlist that persists in the browser.",
@@ -2028,12 +2124,12 @@
       ],
       "whatILearned": "Building this without a framework was the point. Handling fetch, rendering, and local-storage state by hand makes it obvious what React and friends are actually doing for you, and it keeps the whole app small enough to serve as static files from GitHub Pages.",
       "featured": true,
-      "order": 14
+      "order": 15
     },
     {
       "id": "color-scheme-generator",
       "kind": "project",
-      "track": "web",
+      "tracks": ["web"],
       "title": "Color Scheme Generator",
       "role": "Sole Developer",
       "tagline": "Pick a seed color and a harmony rule, get a five-swatch palette back with its hex codes.",
@@ -2106,12 +2202,12 @@
       ],
       "whatILearned": "A deliberately small React project to get the fundamentals clean: typing an external API response properly, keeping the fetched scheme as the single source of truth for what gets rendered, and shipping a Vite build to static hosting.",
       "featured": true,
-      "order": 15
+      "order": 16
     },
     {
       "id": "pixijs-demo",
       "kind": "project",
-      "track": "web",
+      "tracks": ["web"],
       "title": "PixiJS Demo",
       "role": "Sole Developer",
       "tagline": "Three interactive PixiJS experiences behind one menu: a card deck, a dialogue scene, and a particle flame.",
@@ -2195,7 +2291,7 @@
       ],
       "whatILearned": "A chance to refresh web development in a gamedev context. Building the scene management, texture atlases, tweens, particle system, and bundling from scratch on a fast timeline made clear how much of a game engine you end up re-implementing when the renderer is all you start with.",
       "featured": true,
-      "order": 16
+      "order": 17
     }
   ],
   "tracks": [

@@ -7,9 +7,9 @@ export type EntryKind = "project" | "experience";
 export type EngineFamily = "godot" | "unity" | "web" | "other";
 
 /**
- * The two bodies of work the site can be filtered to. Every entry
- * belongs to exactly one; the visitor picks which one they are
- * looking at (see context/TrackContext).
+ * The two bodies of work the site can be filtered to. An entry
+ * belongs to at least one and may belong to both; the visitor picks
+ * which one they are looking at (see context/TrackContext).
  */
 export type TrackId = "web" | "game";
 
@@ -145,7 +145,12 @@ export interface EntryLink {
 export interface Entry {
   id: string;
   kind: EntryKind;
-  track: TrackId;
+  /**
+   * Every track this entry belongs to, most representative first.
+   * Cross-discipline work (a game shipped as a web app, say) lists
+   * both and shows up in both tracks' listings.
+   */
+  tracks: TrackId[];
   title: string;
   role: string | null;
   tagline: string;
@@ -222,13 +227,15 @@ export function allEntries(): Entry[] {
 
 /**
  * Entries of a given kind sorted reverse-chronologically, optionally
- * narrowed to one track.
+ * narrowed to one track. An entry in both tracks appears in both.
  * Primary sort: order (null sorts after numbered entries).
  * Secondary sort: sortDate descending (YYYY-MM string compare).
  */
 export function sortedEntries(kind: EntryKind, track?: TrackId): Entry[] {
   const source = kind === "project" ? data.projects : data.experience;
-  const pool = track ? source.filter((e) => e.track === track) : [...source];
+  const pool = track
+    ? source.filter((e) => e.tracks.includes(track))
+    : [...source];
   return pool.sort((a, b) => {
     const aOrder = a.order ?? Infinity;
     const bOrder = b.order ?? Infinity;
@@ -238,4 +245,14 @@ export function sortedEntries(kind: EntryKind, track?: TrackId): Entry[] {
     if (b.sortDate > a.sortDate) return 1;
     return 0;
   });
+}
+
+/**
+ * The track to show the site in while `entry` is open: the one
+ * already active if the entry belongs to it, otherwise the entry's
+ * primary track. Keeps a dual-track entry from yanking the visitor
+ * out of the listing they arrived from.
+ */
+export function resolveEntryTrack(entry: Entry, active: TrackId): TrackId {
+  return entry.tracks.includes(active) ? active : entry.tracks[0];
 }
