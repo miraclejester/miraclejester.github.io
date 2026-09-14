@@ -167,7 +167,13 @@ portfolio-builder/
     ├── site/                    # the old hand-written static site (migration source)
     ├── qa-report.md             # last QA pass
     └── app/                     # ← this repository
+        └── agent/orchestrator.py    # reference copy of the driver, committed here
 ```
+
+A copy of that driver is committed to this repository at [`agent/orchestrator.py`](agent/orchestrator.py)
+so the pipeline can be read alongside the site it produced. It is a snapshot for reading, not an
+entry point — it resolves its paths relative to its own location and expects the sibling content
+folders above, which are not part of this repository. See [`agent/README.md`](agent/README.md).
 
 A single `query()` call runs an orchestrator with nine subagents registered as
 `AgentDefinition`s. Each agent gets its own system prompt, its own restricted tool list, and
