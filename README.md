@@ -38,11 +38,11 @@ portfolio.json
    ├── sections  default section titles/blurbs
    ├── tracks    [ web, game ] — label, blurb, stack, per-track section copy
    ├── experience[ Entry ]  (3 entries)
-   └── projects  [ Entry ]  (18 entries)
+   └── projects  [ Entry ]  (19 entries)
 ```
 
 Professional experience and personal projects share one `Entry` shape, which is why one
-`EntryPage` renders all 21 detail pages:
+`EntryPage` renders all 22 detail pages:
 
 ```ts
 Entry = {
@@ -53,14 +53,14 @@ Entry = {
   dateLabel, sortDate /* YYYY-MM */, year,
   platforms[], techStack[], highlights[], features[],
   jam, team: { composition, credits[] },
-  media: { hero, screenshots[], videos[] },
+  media: { hero, showcase?[], screenshots[], videos[] },
   links[], whatILearned, featured, order
 }
 ```
 
 Unknown values are `null` / `[]` / `""`. Nothing is ever invented to fill a field, and every
 detail block renders conditionally — an entry with no jam has no Jam Result card, an entry with
-no screenshots has no Screenshots heading.
+no screenshots has no Screenshots heading. The optional `media.showcase` (`{ type: "video" | "image", src, alt, label, caption, poster? }`) promotes headline media into an accent-framed panel above the Overview, replacing the hero on the detail page; videos autoplay muted and looped.
 
 ### Data access
 

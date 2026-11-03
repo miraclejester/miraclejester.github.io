@@ -113,8 +113,24 @@ export interface VideoAsset {
   poster: string | null;
 }
 
+/**
+ * A piece of media promoted to the top of the detail page. A video plays
+ * muted and looped like a GIF; an image opens in the lightbox.
+ */
+export interface ShowcaseItem {
+  type: "video" | "image";
+  src: string;
+  alt: string;
+  /** Short label above the caption, e.g. "Watch a turn". */
+  label: string;
+  caption: string;
+  poster?: string | null;
+}
+
 export interface EntryMedia {
   hero: MediaAsset | null;
+  /** Optional. When present it replaces the hero on the detail page. */
+  showcase?: ShowcaseItem[];
   screenshots: MediaAsset[];
   videos: VideoAsset[];
 }

@@ -444,6 +444,111 @@
   ],
   "projects": [
     {
+      "id": "relay-climb",
+      "kind": "project",
+      "title": "Relay Climb",
+      "role": "Sole Developer",
+      "tagline": "One climber shared by everyone online. Each player gets a 30-second turn while everyone else watches live and pays to help or sabotage them.",
+      "summary": "A massively shared charge-jump climbing game on a deterministic TypeScript sim, with one authoritative Node.js room on Fly.io, Postgres turn logs on Supabase, and live spectating over WebSocket.",
+      "description": [
+        "Players take 30-second turns climbing one shared 3,500 m mountain, each inheriting the climber exactly where the last left it. Spectators earn Influence by watching and spend it on crowdfunded gusts and handholds, or on wind, ice and fog.",
+        "The sim is deterministic, so a turn is just a stream of per-tick inputs. The climber's browser predicts with no input lag, a single authoritative room replays every input and never trusts a position, and spectators replay the same codes a few ticks behind live. Every turn is logged, so any fall replays exactly.",
+        "Built with Claude Code: I scoped the milestones, delegated the implementation, and reviewed the output at each milestone gate."
+      ],
+      "genre": "Online Multiplayer / Platformer",
+      "engineFamily": "web",
+      "status": "in-development",
+      "statusLabel": "Live Beta",
+      "dateLabel": "October 2026 – present",
+      "sortDate": "2026-10",
+      "year": 2026,
+      "platforms": [
+        "Web",
+        "Mobile Web"
+      ],
+      "techStack": [
+        "TypeScript",
+        "Vite",
+        "Node.js",
+        "WebSockets",
+        "PostgreSQL",
+        "Supabase",
+        "Fly.io",
+        "Docker",
+        "Vitest",
+        "ffmpeg",
+        "Claude Code"
+      ],
+      "highlights": [
+        "One machine, on purpose: the game is one in-memory room, so splitting it would only add coordination. The climb saves every 10 s and on shutdown, so a deploy costs players a few seconds and a reconnect.",
+        "State hashes catch desyncs: the server hashes the sim state for each 50 ms batch. The climber rolls back on a mismatch, spectators verify every batch, and both report it to the server log.",
+        "Reconnects keep your place: 5 s heartbeats detect dead connections, the server settles a climber who goes silent mid-turn, and a returning client rejoins the rotation by itself.",
+        "Load test on the production machine, 500 clients for 10 minutes: 88 MB, 11–13% CPU, zero desyncs across 201,372 tick deliveries. Tick delay was 1 ms p95 when bots and server shared a clock, and 1–2 ms p95 at 2,000 clients."
+      ],
+      "features": [
+        "Watch the live climb with no sign-up, then join the rotation",
+        "Help and sabotage pots, and crowd-built camps that catch falls",
+        "Replays of big falls, a height history chart and a Hall of Shame",
+        "Keyboard and touch controls, plus solo practice with live physics tuning"
+      ],
+      "jam": null,
+      "team": {
+        "composition": "Solo",
+        "credits": [
+          {
+            "name": "Jose Montenegro",
+            "role": "Sole Developer",
+            "url": null
+          }
+        ]
+      },
+      "media": {
+        "hero": {
+          "src": "/media/projects/relay-climb/hero.webp",
+          "alt": "Relay Climb: watching the shared climb live, with the climber on the first ledges, the height record and the Join the climb panel"
+        },
+        "screenshots": [
+          {
+            "src": "/media/projects/relay-climb/s1.webp",
+            "alt": "The history page: a chart of the height after every turn and the Hall of Shame listing the biggest falls"
+          },
+          {
+            "src": "/media/projects/relay-climb/s2.webp",
+            "alt": "Solo practice mode with the live tuning panel for gravity, jump speeds and ice physics"
+          }
+        ],
+        "videos": [],
+        "showcase": [
+          {
+            "type": "video",
+            "src": "/media/projects/relay-climb/turn.mp4",
+            "poster": "/media/projects/relay-climb/turn-poster.webp",
+            "alt": "A real turn from the live climb, replayed from its turn log: climbing past 266 m, then a 76 m fall",
+            "label": "Watch a turn",
+            "caption": "A real turn from the live climb, replayed from its turn log by the game's own renderer, ending in a 76 m fall."
+          },
+          {
+            "type": "image",
+            "src": "/media/projects/relay-climb/architecture.webp",
+            "alt": "Architecture: climber and spectator browsers connect over WebSocket to one authoritative room on a single Fly.io machine, which logs turns to Postgres on Supabase, with a separate clip worker alongside",
+            "label": "Architecture",
+            "caption": "Browsers talk WebSocket to a single authoritative room, which logs every turn to Postgres. A separate worker can turn falls into clips. Click to enlarge."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Play in browser",
+          "href": "https://relay-climb-miraclejester.fly.dev/",
+          "kind": "demo"
+        }
+      ],
+      "whatILearned": "Making the sim deterministic reduced a turn to its inputs, and validation, rollback, exact spectating and replays all followed from that. The harder problems were social: keeping turns fair as the crowd grows and giving spectators something to do.\n\nSource available on request, happy to walk through the code.",
+      "featured": true,
+      "order": 0,
+      "tracks": ["game", "web"]
+    },
+    {
       "id": "chip8-emulator",
       "kind": "project",
       "title": "CHIP-8 Emulator",
@@ -536,7 +641,7 @@
       ],
       "whatILearned": "Emulation is where a spec stops being a document and starts being a contract. The instruction set is small enough to hold in your head, but the interesting work is everywhere the spec is vague: which opcodes shift which register, whether the index register moves on a memory dump, how fast the CPU should run relative to the 60Hz timers. Test ROMs turned out to be the only honest way to settle those, and porting the same core to WebAssembly forced a clean split between the emulator and everything platform-shaped around it.",
       "featured": true,
-      "order": 0,
+      "order": 1,
       "tracks": ["game", "web"]
     },
     {
@@ -656,7 +761,7 @@
       ],
       "whatILearned": "Implementing the dialogue system taught me about the challenges in integrating sound with moving text, as well as timing the two together. The resulting system made in the jam period definitely has room for improvement, but it is a solid start that worked well in the final product. Re-using the architectural form of Akoya's node based system for cutscene exposed a weakness in it: since it has to use scene nodes, it can be prone to usability issues when including references to things outside the root of the sequence. This can be mitigated with more careful scene architecture or by transforming the system into a truly data-driven one where all the configuration lives on a single object",
       "featured": true,
-      "order": 1,
+      "order": 2,
       "tracks": ["game"]
     },
     {
@@ -762,7 +867,7 @@
       ],
       "whatILearned": "Keeping state machine transitions explicit and data-driven paid off immediately when a new enemy type was needed two days before the deadline. FMOD is powerful but its Godot support was limited enough to block a web build entirely, which is worth factoring in early. Mid-jam tool migrations are a real risk: the Tiled-to-Godot switch was the right long-term call, but it should be a deliberate day-one task rather than absorbed as scope creep. The water shader was a first step into GLSL as there is more to build on there.",
       "featured": true,
-      "order": 2,
+      "order": 3,
       "tracks": ["game"]
     },
     {
@@ -922,7 +1027,7 @@
       ],
       "whatILearned": "Managing a large team under a one-week deadline is primarily a systems design problem: the game needs to be architected so that everyone can contribute in parallel without constant integration pain. The main lesson was that upfront system planning pays off disproportionately at this scale. Time invested on day one saves multiples later. The second half of the project was largely integration work, and the clearest takeaway is that more deliberate planning at the start would have made that phase significantly smoother. On the other hand, I was able to code a roguelike upgrade system that worked in a run-only setting as well as persistently, which was a great learning experience.",
       "featured": true,
-      "order": 3,
+      "order": 4,
       "tracks": ["game"]
     },
     {
@@ -1034,7 +1139,7 @@
       ],
       "whatILearned": "This was the first project where design ownership was the primary creative responsibility. The data-driven architecture meant the terminal could be extended without touching code, which proved valuable when scope grew post-jam. Working on localization via Unity's table and Google Sheet pipeline added a practical production skill that carries into larger projects.",
       "featured": true,
-      "order": 4,
+      "order": 5,
       "tracks": ["game"]
     },
     {
@@ -1114,7 +1219,7 @@
       ],
       "whatILearned": "The MVC pattern for turn-based systems was the key engineering insight here: the view sends commands to the controller, the controller updates the model, and the model emits a flat list of battle events for the view to replay in sequence. This decoupling makes the system straightforward to extend and naturally supports a client-server split if needed. Writing 8-bit era shaders and UI code was a satisfying exercise in deliberate platform constraints.",
       "featured": true,
-      "order": 5,
+      "order": 6,
       "tracks": ["game"]
     },
     {
@@ -1242,7 +1347,7 @@
       ],
       "whatILearned": "This project is where Godot became a genuine tool rather than an experiment. State machines, physics, tilemaps and more settled into reusable patterns that survived the engine upgrade to Godot 4. Designing unconventional abilities led to level design challenges where I needed to provide compelling uses as well as making the abilities easy to understand. Moves that felt obvious to me as the programmer were invisible to fresh players until the environment forced experimentation.",
       "featured": true,
-      "order": 6,
+      "order": 7,
       "tracks": ["game"]
     },
     {
@@ -1327,7 +1432,7 @@
       ],
       "whatILearned": "Remaking a classic is a useful design exercise precisely because you cannot take shortcuts: every mechanic has to be understood well enough to reproduce it accurately. Reverse-engineering how the original handled platform rows, enemy movement, and gap detection built an intuition for classic arcade design principles that is harder to acquire from reading about them.",
       "featured": true,
-      "order": 7,
+      "order": 8,
       "tracks": ["game"]
     },
     {
@@ -1468,7 +1573,7 @@
       ],
       "whatILearned": "This project introduced several technical challenges tackled for the first time: skeletal 2D animation, virtual cameras, parallax backgrounds, and event sequencing for cutscenes that occur mid-gameplay. The on-the-fly ability switching also required careful state management to keep transitions clean and responsive. Writing a public postmortem after release added a layer of reflection that sharpened the ability to assess design decisions critically.",
       "featured": true,
-      "order": 8,
+      "order": 9,
       "tracks": ["game"]
     },
     {
@@ -1571,7 +1676,7 @@
       ],
       "whatILearned": "A one-day jam demands a design that can be finished in one day. The main skill on display here is scope judgment: identifying a premise simple enough to build completely under the constraint, while still being coherent and fun. The team hit that target, which is the whole point of a short jam.",
       "featured": true,
-      "order": 9,
+      "order": 10,
       "tracks": ["game"]
     },
     {
@@ -1655,7 +1760,7 @@
       ],
       "whatILearned": "Reverse-engineering a classic game forces you to understand its systems at a fundamental level. The isometric cube-hopping, enemy routing, and color state logic all had to be understood precisely to reproduce them correctly. Finishing well ahead of schedule demonstrated that thorough problem decomposition matters more than time budgeted, and the professional opportunity that followed reinforced that publicly sharing quality work opens doors.",
       "featured": true,
-      "order": 10,
+      "order": 11,
       "tracks": ["game"]
     },
     {
@@ -1745,7 +1850,7 @@
       ],
       "whatILearned": "This was the first game jam experience at George Brown College. I learned that a simple, clearly scoped game can be built and shipped in one day if the design is disciplined from the start. Getting something complete and playable under that constraint is the whole goal.",
       "featured": true,
-      "order": 11,
+      "order": 12,
       "tracks": ["game"]
     },
     {
@@ -1833,7 +1938,7 @@
       ],
       "whatILearned": "The design was heavily inspired by Tetris Attack, which meant studying how that kind of grid-based interface is constructed before building it. The most technically satisfying outcome was a resolution-independent puzzle layout which is a non-trivial UI engineering problem when the grid has to feel tight and precise.",
       "featured": true,
-      "order": 12,
+      "order": 13,
       "tracks": ["game"]
     },
     {
@@ -1958,7 +2063,7 @@
       ],
       "whatILearned": "This was the first game jam experience. Working on-site with a team for three straight days under a hard deadline is a different discipline from solo or remote development. Communication is king, integration problems surface faster, and shipping something coherent requires constant alignment. The experience established the fundamentals of jam-paced teamwork that I carried into every subsequent jam.",
       "featured": true,
-      "order": 13,
+      "order": 14,
       "tracks": ["game"]
     },
     {
@@ -2046,7 +2151,7 @@
       ],
       "whatILearned": "The interesting design problem was making the app generic over media types without over-abstracting it before a second provider existed. Putting a narrow MediaProvider interface in front of TMDB, and normalizing everything to a shared shape with a per-medium metadata field, keeps the group and backlog layers unaware of where a title came from.\n\nThe authorization work was the other half. Instead of scattering permission checks, every group-scoped page and server action runs the same role guard, and it deliberately distinguishes needing to sign in from the resource not existing for you, so a private group's existence never leaks through the response.",
       "featured": true,
-      "order": 14
+      "order": 15
     },
     {
       "id": "movie-watchlist",
@@ -2124,7 +2229,7 @@
       ],
       "whatILearned": "Building this without a framework was the point. Handling fetch, rendering, and local-storage state by hand makes it obvious what React and friends are actually doing for you, and it keeps the whole app small enough to serve as static files from GitHub Pages.",
       "featured": true,
-      "order": 15
+      "order": 16
     },
     {
       "id": "color-scheme-generator",
@@ -2202,7 +2307,7 @@
       ],
       "whatILearned": "A deliberately small React project to get the fundamentals clean: typing an external API response properly, keeping the fetched scheme as the single source of truth for what gets rendered, and shipping a Vite build to static hosting.",
       "featured": true,
-      "order": 16
+      "order": 17
     },
     {
       "id": "pixijs-demo",
@@ -2291,7 +2396,7 @@
       ],
       "whatILearned": "A chance to refresh web development in a gamedev context. Building the scene management, texture atlases, tweens, particle system, and bundling from scratch on a fast timeline made clear how much of a game engine you end up re-implementing when the renderer is all you start with.",
       "featured": true,
-      "order": 17
+      "order": 18
     }
   ],
   "tracks": [

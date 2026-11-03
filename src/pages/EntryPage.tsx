@@ -14,6 +14,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import Tag from "@/components/Tag";
 import Button from "@/components/Button";
 import MediaGallery from "@/components/MediaGallery";
+import Showcase from "@/components/Showcase";
 import DetailSidebar from "@/components/DetailSidebar";
 
 /** One heading + body block, so every detail section shares its rhythm. */
@@ -141,7 +142,9 @@ export default function EntryPage() {
               )}
             </header>
 
-            {entry.media.hero && (
+            {entry.media.showcase && entry.media.showcase.length > 0 ? (
+              <Showcase items={entry.media.showcase} />
+            ) : entry.media.hero && (
               <div className="overflow-hidden rounded-xl border border-line bg-elevated">
                 <img
                   src={entry.media.hero.src}
