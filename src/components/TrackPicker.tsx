@@ -3,9 +3,10 @@ import { hero, sortedEntries, tracks, type TrackId } from "@/data/types";
 import { useTrack } from "@/context/TrackContext";
 
 /**
- * Two cards in the hero letting a visitor choose which body of work
- * to look at. Selecting one filters every experience and projects
- * listing on the site; the header toggle mirrors the same state.
+ * Segmented control in the home hero letting a visitor choose which
+ * body of work to look at. Selecting one filters every experience and
+ * projects listing on the site and recolors the accent; the header
+ * toggle mirrors the same state.
  */
 
 const icons: Record<TrackId, ReactNode> = {
@@ -26,77 +27,44 @@ const icons: Record<TrackId, ReactNode> = {
 };
 
 /** Static counts — the data set is fixed at build time. */
-const counts = Object.fromEntries(
-  tracks.map((t) => [
-    t.id,
-    {
-      experience: sortedEntries("experience", t.id).length,
-      projects: sortedEntries("project", t.id).length,
-    },
-  ])
-) as Record<TrackId, { experience: number; projects: number }>;
-
-function plural(n: number, word: string) {
-  return `${n} ${word}${n === 1 ? "" : "s"}`;
-}
+const projectCounts = Object.fromEntries(
+  tracks.map((t) => [t.id, sortedEntries("project", t.id).length])
+) as Record<TrackId, number>;
 
 export default function TrackPicker() {
   const { track, setTrack } = useTrack();
 
   return (
-    <div className="mt-6 flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <h2 className="text-sm font-semibold tracking-tight text-fg">
-          {hero.trackPicker.heading}
-        </h2>
-        <p className="text-sm text-fg-faint">{hero.trackPicker.hint}</p>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
+    <div className="flex flex-col gap-2">
+      <p id="track-picker-label" className="sr-only">
+        {hero.trackPicker.heading}
+      </p>
+      <div
+        role="group"
+        aria-labelledby="track-picker-label"
+        className="inline-flex w-full rounded-xl border border-line bg-bg/60 p-1 sm:w-auto"
+      >
         {tracks.map((t) => {
           const active = t.id === track;
-          const c = counts[t.id];
           return (
             <button
               key={t.id}
               type="button"
               aria-pressed={active}
               onClick={() => setTrack(t.id)}
-              className={`group flex flex-col gap-3 rounded-xl border p-5 text-left transition duration-200 ${
+              className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition duration-200 sm:flex-none ${
                 active
-                  ? "border-accent/50 bg-accent/[0.07] shadow-lift"
-                  : "border-line bg-surface hover:-translate-y-0.5 hover:border-line-strong hover:shadow-card"
+                  ? "bg-accent/15 text-accent shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-accent)_45%,transparent)]"
+                  : "text-fg-muted hover:bg-elevated hover:text-fg"
               }`}
             >
-              <div className="flex items-center gap-2.5">
-                <span
-                  className={`h-5 w-5 shrink-0 transition-colors ${
-                    active ? "text-accent" : "text-fg-faint group-hover:text-fg-muted"
-                  }`}
-                >
-                  {icons[t.id]}
-                </span>
-                <span
-                  className={`text-base font-bold tracking-tight transition-colors ${
-                    active ? "text-accent" : "text-fg"
-                  }`}
-                >
-                  {t.label}
-                </span>
-                {active && (
-                  <span className="ml-auto text-xs font-medium text-accent">
-                    Viewing
-                  </span>
-                )}
-              </div>
-
-              <p className="text-sm leading-relaxed text-fg-muted">{t.blurb}</p>
-
-              <p className="text-xs tabular-nums text-fg-faint">
-                {plural(c.experience, "role")}
-                <span aria-hidden="true"> · </span>
-                {plural(c.projects, "project")}
-              </p>
+              <span className="h-4 w-4 shrink-0">{icons[t.id]}</span>
+              {t.label}
+              <span
+                className={`text-xs tabular-nums ${active ? "text-accent/80" : "text-fg-faint"}`}
+              >
+                {projectCounts[t.id]}
+              </span>
             </button>
           );
         })}

@@ -17,6 +17,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -60,6 +61,11 @@ export function TrackProvider({ children }: { children: ReactNode }) {
       // Preference simply does not persist; the session still works.
     }
   }, []);
+
+  // The accent palette is keyed off this attribute in index.css.
+  useEffect(() => {
+    document.documentElement.dataset.track = track;
+  }, [track]);
 
   const value = useMemo(() => ({ track, setTrack }), [track, setTrack]);
 

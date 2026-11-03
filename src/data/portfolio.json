@@ -50,8 +50,8 @@
     "tagline": "Building fast, high-scale web apps used by millions",
     "ctas": [
       {
-        "label": "See my work",
-        "href": "/#experience",
+        "label": "All projects",
+        "href": "/projects",
         "variant": "primary"
       },
       {
@@ -212,6 +212,7 @@
           "src": "/media/experience/prodigy/hero.webp",
           "alt": "Prodigy Education game screenshot"
         },
+        "thumb": "/media/thumbs/prodigy.webp",
         "screenshots": [
           {
             "src": "/media/experience/prodigy/battle.png",
@@ -325,6 +326,7 @@
           "src": "/media/experience/illuminia-studios/hero.png",
           "alt": "BOAA game screenshot: Illuminia Studios"
         },
+        "thumb": "/media/thumbs/illuminia-studios.webp",
         "screenshots": [],
         "videos": [
           {
@@ -402,6 +404,7 @@
           "src": "/media/experience/learn-safari/hero.webp",
           "alt": "Learn Safari Spanish Safari game screenshot"
         },
+        "thumb": "/media/thumbs/learn-safari.webp",
         "screenshots": [
           {
             "src": "/media/experience/learn-safari/s1.webp",
@@ -507,6 +510,8 @@
           "src": "/media/projects/relay-climb/hero.webp",
           "alt": "Relay Climb: watching the shared climb live, with the climber on the first ledges, the height record and the Join the climb panel"
         },
+        "thumb": "/media/thumbs/relay-climb.webp",
+        "preview": "/media/projects/relay-climb/loop.mp4",
         "screenshots": [
           {
             "src": "/media/projects/relay-climb/s1.webp",
@@ -611,6 +616,7 @@
           "src": "/media/projects/chip8-emulator/hero.webp",
           "alt": "CHIP-8 Emulator: Brix running, with the brick wall, score, and paddle on the 64x32 display"
         },
+        "thumb": "/media/thumbs/chip8-emulator.webp",
         "screenshots": [
           {
             "src": "/media/projects/chip8-emulator/s1.webp",
@@ -740,6 +746,7 @@
           "src": "/media/projects/drury-lane-damage/hero.png",
           "alt": "Drury Lane Damage: game logo"
         },
+        "thumb": "/media/thumbs/drury-lane-damage.webp",
         "screenshots": [
           {
             "src": "/media/projects/drury-lane-damage/screenshot-1.jpeg",
@@ -841,6 +848,7 @@
           "src": "/media/projects/akoya-and-the-lost-pearl/hero.png",
           "alt": "Akoya and the Lost Pearl: mermaid protagonist navigating the beach"
         },
+        "thumb": "/media/thumbs/akoya-and-the-lost-pearl.webp",
         "screenshots": [
           {
             "src": "/media/projects/akoya-and-the-lost-pearl/screenshot-1.jpeg",
@@ -1002,6 +1010,7 @@
           "src": "/media/projects/forgefront/hero.png",
           "alt": "ForgeFront: factory robots battling enemies"
         },
+        "thumb": "/media/thumbs/forgefront.webp",
         "screenshots": [
           {
             "src": "/media/projects/forgefront/s1.png",
@@ -1103,6 +1112,8 @@
           "src": "/media/projects/vizard/hero.png",
           "alt": "VIZARD: hacker terminal interface"
         },
+        "thumb": "/media/thumbs/vizard.webp",
+        "preview": "/media/projects/vizard/loop.mp4",
         "screenshots": [
           {
             "src": "/media/projects/vizard/mission.png",
@@ -1193,6 +1204,7 @@
           "src": "/media/projects/dragon-warrior-nes-clone/hero.png",
           "alt": "Dragon Warrior NES Clone: overworld view"
         },
+        "thumb": "/media/thumbs/dragon-warrior-nes-clone.webp",
         "screenshots": [
           {
             "src": "/media/projects/dragon-warrior-nes-clone/s1.png",
@@ -1311,6 +1323,8 @@
           "src": "/media/projects/cursed-ruby/hero.png",
           "alt": "Cursed Ruby: protagonist Ruby in the gothic castle environment"
         },
+        "thumb": "/media/thumbs/cursed-ruby.webp",
+        "preview": "/media/projects/cursed-ruby/loop.mp4",
         "screenshots": [
           {
             "src": "/media/projects/cursed-ruby/screenshots/gameplay.png",
@@ -1398,6 +1412,7 @@
           "src": "/media/projects/jumping-jack/hero.png",
           "alt": "Jumping Jack: platform climbing gameplay"
         },
+        "thumb": "/media/thumbs/jumping-jack.webp",
         "screenshots": [
           {
             "src": "/media/projects/jumping-jack/title.png",
@@ -1547,6 +1562,7 @@
           "src": "/media/projects/princess-showdown/hero.png",
           "alt": "Princess Showdown: Princess Rose in combat"
         },
+        "thumb": "/media/thumbs/princess-showdown.webp",
         "screenshots": [
           {
             "src": "/media/projects/princess-showdown/screenshot-1.png",
@@ -1642,6 +1658,7 @@
           "src": "/media/projects/dinosaur-rain/hero.png",
           "alt": "Dinosaur Rain: dinosaurs raining from the sky"
         },
+        "thumb": "/media/thumbs/dinosaur-rain.webp",
         "screenshots": [
           {
             "src": "/media/projects/dinosaur-rain/title.png",
@@ -1730,6 +1747,7 @@
           "src": "/media/projects/simple-qbert/hero.png",
           "alt": "Simple QBert: isometric cube-hopping gameplay"
         },
+        "thumb": "/media/thumbs/simple-qbert.webp",
         "screenshots": [
           {
             "src": "/media/projects/simple-qbert/title.png",
@@ -1820,6 +1838,7 @@
           "src": "/media/projects/hands-off/hero.png",
           "alt": "Hands Off: blackboard scratching gameplay"
         },
+        "thumb": "/media/thumbs/hands-off.webp",
         "screenshots": [
           {
             "src": "/media/projects/hands-off/screenshot-1.png",
@@ -1913,6 +1932,7 @@
           "src": "/media/projects/chicken-feud/hero.png",
           "alt": "Chicken Feud: puzzle game interface"
         },
+        "thumb": "/media/thumbs/chicken-feud.webp",
         "screenshots": [
           {
             "src": "/media/projects/chicken-feud/title.png",
@@ -2031,6 +2051,7 @@
           "src": "/media/projects/stink-bomb-revenge/hero.png",
           "alt": "Stink Bomb Revenge: puzzle bomb interface"
         },
+        "thumb": "/media/thumbs/stink-bomb-revenge.webp",
         "screenshots": [
           {
             "src": "/media/projects/stink-bomb-revenge/cutscene.png",
@@ -2129,6 +2150,7 @@
           "src": "/media/projects/so-club/hero.webp",
           "alt": "So Club: landing page"
         },
+        "thumb": "/media/thumbs/so-club.webp",
         "screenshots": [
           {
             "src": "/media/projects/so-club/s1.webp",
@@ -2207,6 +2229,7 @@
           "src": "/media/projects/movie-watchlist/hero.webp",
           "alt": "Movie Watchlist: search results for a query"
         },
+        "thumb": "/media/thumbs/movie-watchlist.webp",
         "screenshots": [
           {
             "src": "/media/projects/movie-watchlist/s1.webp",
@@ -2285,6 +2308,7 @@
           "src": "/media/projects/color-scheme-generator/hero.webp",
           "alt": "Color Scheme Generator: an analogic scheme generated from a blue seed color"
         },
+        "thumb": "/media/thumbs/color-scheme-generator.webp",
         "screenshots": [
           {
             "src": "/media/projects/color-scheme-generator/s1.webp",
@@ -2366,6 +2390,7 @@
           "src": "/media/projects/pixijs-demo/s1.png",
           "alt": "PixiJS Demo: the main menu with the three experiences"
         },
+        "thumb": "/media/thumbs/pixijs-demo.webp",
         "screenshots": [
           {
             "src": "/media/projects/pixijs-demo/s1.png",
@@ -2410,6 +2435,11 @@
         "TypeScript",
         "PixiJS"
       ],
+      "highlights": [
+        "prodigy",
+        "relay-climb",
+        "so-club"
+      ],
       "sections": {
         "experience": {
           "title": "Professional Experience",
@@ -2425,11 +2455,17 @@
       "id": "game",
       "label": "Games",
       "blurb": "Shipped titles, jam entries, and studio work across Godot and Unity.",
+      "headline": "I build games that feel good to play",
       "stack": [
         "Godot 4",
         "Unity",
         "C#",
         "GDScript"
+      ],
+      "highlights": [
+        "prodigy",
+        "relay-climb",
+        "drury-lane-damage"
       ],
       "sections": {
         "experience": {

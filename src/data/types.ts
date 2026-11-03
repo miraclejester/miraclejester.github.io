@@ -97,6 +97,14 @@ export interface TrackData {
   id: TrackId;
   label: string;
   blurb: string;
+  /** Optional home headline for this track; falls back to hero.headline. */
+  headline?: string;
+  /**
+   * Optional ids of the entries (roles or projects) the home hero spotlights
+   * for this track, biggest first. Falls back to the first featured role
+   * and the first two featured projects.
+   */
+  highlights?: string[];
   stack: string[];
   /** Section titles and blurbs used while this track is active. */
   sections: SectionsData;
@@ -131,6 +139,10 @@ export interface EntryMedia {
   hero: MediaAsset | null;
   /** Optional. When present it replaces the hero on the detail page. */
   showcase?: ShowcaseItem[];
+  /** Optional short, small, muted MP4 loop, played like a GIF in the home hero. */
+  preview?: string | null;
+  /** Optional small (~512px) copy of the hero for the home hero wall; falls back to hero. */
+  thumb?: string | null;
   screenshots: MediaAsset[];
   videos: VideoAsset[];
 }

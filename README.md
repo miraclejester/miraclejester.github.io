@@ -53,14 +53,14 @@ Entry = {
   dateLabel, sortDate /* YYYY-MM */, year,
   platforms[], techStack[], highlights[], features[],
   jam, team: { composition, credits[] },
-  media: { hero, showcase?[], screenshots[], videos[] },
+  media: { hero, thumb?, preview?, showcase?[], screenshots[], videos[] },
   links[], whatILearned, featured, order
 }
 ```
 
 Unknown values are `null` / `[]` / `""`. Nothing is ever invented to fill a field, and every
 detail block renders conditionally — an entry with no jam has no Jam Result card, an entry with
-no screenshots has no Screenshots heading. The optional `media.showcase` (`{ type: "video" | "image", src, alt, label, caption, poster? }`) promotes headline media into an accent-framed panel above the Overview, replacing the hero on the detail page; videos autoplay muted and looped.
+no screenshots has no Screenshots heading. The optional `media.showcase` (`{ type: "video" | "image", src, alt, label, caption, poster? }`) promotes headline media into an accent-framed panel above the Overview, replacing the hero on the detail page; videos autoplay muted and looped. `media.thumb` is a ~512px WebP of the hero (`public/media/thumbs/<id>.webp`) used by the home hero, and `media.preview` a small muted MP4 loop the hero plays like a GIF. `EntryCard` draws an entry as a pixel cartridge under the Games track and as a browser window (with the first link's address in the URL bar) under Web; an entry in both tracks follows the active one.
 
 ### Data access
 
@@ -108,6 +108,7 @@ one content width:
 - `Section` — vertical rhythm and the alternating tinted band
 
 Everything else composes those: `SiteHeader`, `SiteFooter`, `TrackToggle`, `TrackPicker`,
+`HomeHero` (the home hero: slanted rows of every entry's thumbnail and `media.preview` loop drifting behind the intro, with the track's `highlights` (up to three role or project ids, biggest first) spotlighted in front), `Showcase`,
 `SectionHeader`, `Breadcrumb`, `EntryCard`, `EntryGrid`, `Tag`, `MediaGallery`, `Lightbox`
 (focus-trapped, Escape to close, scroll locked), `SkillsPanel`, `DetailSidebar`, `Button`,
 `HashScroll`.
@@ -121,7 +122,7 @@ one generates a real named utility (`--color-fg-muted` → `text-fg-muted`, `--c
 1. Bare arbitrary-variable syntax (`text-[--color-fg]`) does not exist in v4. It compiles to nothing and fails silently, so the page builds clean and renders unstyled. Use the named utility, or `text-(--var)`.
 2. Tailwind v4 defaults every border to `currentColor`, which paints bright hairlines on a dark theme, so the base layer anchors `border-color` to `--color-line`.
 
-The palette is dark and media-forward, responsive from 360px up.
+The palette is dark and media-forward, responsive from 360px up. Headings use Space Grotesk (Google Fonts). Each track has its own accent pair: `TrackProvider` sets `data-track` on `<html>` and `:root[data-track="game"]` swaps `--color-accent`, `--color-accent-bright` and `--color-accent-2` from blue/teal to orange/pink, so every accent utility recolors with the track. A track may also set its own home `headline` and `highlights`.
 
 ### Accessibility
 
