@@ -38,11 +38,11 @@ portfolio.json
    ├── sections  default section titles/blurbs
    ├── tracks    [ web, game ] — label, blurb, stack, per-track section copy
    ├── experience[ Entry ]  (3 entries)
-   └── projects  [ Entry ]  (19 entries)
+   └── projects  [ Entry ]  (20 entries)
 ```
 
 Professional experience and personal projects share one `Entry` shape, which is why one
-`EntryPage` renders all 22 detail pages:
+`EntryPage` renders all 23 detail pages:
 
 ```ts
 Entry = {

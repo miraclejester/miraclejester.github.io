@@ -59,6 +59,11 @@ export default function SiteHeader() {
   const isActive = (href: string) =>
     href.includes("#") ? current === href : location.pathname === href;
 
+  // The Web/Games switch only belongs on the home page. Detail pages set
+  // the track from the entry they show, and switching there would recolor
+  // and re-file the entry under a track it may not belong to.
+  const showTrackToggle = location.pathname === "/";
+
   const linkBase =
     "relative py-2 text-sm font-medium tracking-tight transition-colors duration-150";
 
@@ -81,7 +86,7 @@ export default function SiteHeader() {
           aria-label="Main navigation"
           className="hidden items-center gap-1 md:flex"
         >
-          <TrackToggle className="mr-3" />
+          {showTrackToggle && <TrackToggle className="mr-3" />}
           {site.nav.map((item) => {
             const active = isActive(item.href);
             return (
@@ -166,7 +171,7 @@ export default function SiteHeader() {
           {/* Rendered only while open: the panel is aria-hidden when
               closed, and TrackToggle's buttons would otherwise stay
               in the tab order behind it. */}
-          {menuOpen && (
+          {menuOpen && showTrackToggle && (
             <div className="flex items-center justify-between gap-4 border-t border-line-soft py-4">
               <span className="text-sm font-medium text-fg-muted">
                 Showing

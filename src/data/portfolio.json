@@ -554,6 +554,128 @@
       "tracks": ["game", "web"]
     },
     {
+      "id": "blip-and-co",
+      "kind": "project",
+      "title": "Blip & Co.",
+      "role": "Sole Developer",
+      "tagline": "A programming puzzle game about a factory of little robots that only talk in signals. Send too little and the message dies out; send too much and you start a signal storm.",
+      "summary": "A Godot 4 puzzle game where you program robots with WHEN / IF / DO rules and watch signals ripple across the factory floor. It started as Budd-es, which placed 5th of 157 entries in Godot Wild Jam #98, and is now being rebuilt toward a Steam release.",
+      "description": [
+        "The buddies at Blip & Co. can't talk: all they can do is send signals, and every buddy in range hears every one. Each work order is a small puzzle. You build rules from blocks (when a buddy hears a signal, if its counter matches, then it sends a signal, lights up or counts), hand the programs out, and press Run. A level is only solved once the right goals light up and the floor goes quiet, so two buddies that answer each other start a signal storm.",
+        "It began as Budd-es, made in Godot 4.7 for Godot Wild Jam #98 on the theme Signal, where it placed 5th of 157 entries, 4th for both theme and controls. Since the jam it has been rebuilt as a full game: a world map of factory departments that opens department by department, 28 levels across the Mailroom and the Tally Office (5 of them optional Overtime puzzles), and stepping, stepping back, undo and runs at up to 4x speed.",
+        "Under the hood, levels, tiles, objectives and the rule vocabulary are all data, and a simulation event log drives golden-trace tests that run in GitHub Actions. All game text lives in sheets that an editor plugin pulls from Google Sheets, and playtest builds can send an opt-in play log so I can find the levels that need work. The post-jam rebuild was scoped into phases and work packages, implemented with Claude Code and reviewed by me."
+      ],
+      "genre": "Puzzle / Programming",
+      "engineFamily": "godot",
+      "status": "in-development",
+      "statusLabel": "In Development",
+      "dateLabel": "October 2026 – present",
+      "sortDate": "2026-10",
+      "year": 2026,
+      "platforms": [
+        "Windows",
+        "Web (jam version)"
+      ],
+      "techStack": [
+        "Godot 4",
+        "GDScript",
+        "GitHub Actions",
+        "Google Sheets",
+        "Git",
+        "Claude Code"
+      ],
+      "highlights": [
+        "Deterministic tick-based signal simulation with step, step back, undo and redo, and runs at up to 4x speed",
+        "Levels, tiles, objectives and rule blocks defined as data with registries, so new mechanics like tally boards and conveyor belts slot in without new level code",
+        "Golden-trace tests replay the simulation's event log and run on every push through GitHub Actions",
+        "Game text, level words and credits kept in CSV sheets and pulled from Google Sheets by a custom editor plugin",
+        "Opt-in, anonymous play log in playtest builds that reports time per level, runs, resets, storms and hints opened",
+        "Built-in debug level editor and a scrolling world map whose departments open as levels are stamped"
+      ],
+      "features": [
+        "Build rules from WHEN / IF / DO blocks and drag programs onto buddies",
+        "28 levels across two departments, including 5 Overtime puzzles",
+        "Signal storms, signal limits, counters, tally boards, clocks and conveyor belts",
+        "No timers or reflexes: step through a run tick by tick, step back or undo",
+        "Hints when you're stuck, and tutorials you can reopen any time"
+      ],
+      "jam": {
+        "name": "Godot Wild Jam #98",
+        "theme": "Signal",
+        "placement": "5th out of 157"
+      },
+      "team": {
+        "composition": "Solo",
+        "credits": [
+          {
+            "name": "Jose Montenegro",
+            "role": "Programming, design and programmer art",
+            "url": null
+          },
+          {
+            "name": "Ovani Sound",
+            "role": "Music",
+            "url": null
+          },
+          {
+            "name": "Kenney",
+            "role": "Interface sound effects",
+            "url": "https://kenney.nl"
+          }
+        ]
+      },
+      "media": {
+        "hero": {
+          "src": "/media/projects/blip-and-co/hero.webp",
+          "alt": "Blip & Co.: the logo above a mailroom floor of buddies passing signals from the beacon"
+        },
+        "thumb": "/media/thumbs/blip-and-co.webp",
+        "screenshots": [
+          {
+            "src": "/media/projects/blip-and-co/s1.webp",
+            "alt": "The Mailroom map: stamped work orders, Overtime levels and the door to the Tally Office"
+          },
+          {
+            "src": "/media/projects/blip-and-co/s2.webp",
+            "alt": "Echo Chamber: signals rippling out to a tally board while the rule editor holds three rules"
+          },
+          {
+            "src": "/media/projects/blip-and-co/s3.webp",
+            "alt": "Relay Race: two clocks ticking back and forth and a tally board waiting for its marks"
+          },
+          {
+            "src": "/media/projects/blip-and-co/s4.webp",
+            "alt": "Tally Board: buddies with counters around a tally board that listens for three ticks of A"
+          },
+          {
+            "src": "/media/projects/blip-and-co/s5.webp",
+            "alt": "Switchboard: a mailroom floor with two goals and a program that sends B and lights up"
+          },
+          {
+            "src": "/media/projects/blip-and-co/s6.webp",
+            "alt": "Split Shift solved: the approved stamp and the level-complete card with ticks and signals"
+          }
+        ],
+        "videos": []
+      },
+      "links": [
+        {
+          "label": "Play the jam version",
+          "href": "https://miraclejester.itch.io/budd-es",
+          "kind": "itch"
+        },
+        {
+          "label": "Jam results",
+          "href": "https://itch.io/jam/godot-wild-jam-98/rate/5170013",
+          "kind": "itch"
+        }
+      ],
+      "whatILearned": "A jam build proves the idea; turning it into a game meant rebuilding the parts a jam lets you skip. Moving levels, rules and text into data, and pinning the simulation down with golden-trace tests, made it safe to add mechanics and rework levels quickly, and the opt-in play log turned playtests into numbers I can act on.\n\nSource available on request, happy to walk through the code.",
+      "featured": true,
+      "order": 1,
+      "tracks": ["game"]
+    },
+    {
       "id": "chip8-emulator",
       "kind": "project",
       "title": "CHIP-8 Emulator",
@@ -647,7 +769,7 @@
       ],
       "whatILearned": "Emulation is where a spec stops being a document and starts being a contract. The instruction set is small enough to hold in your head, but the interesting work is everywhere the spec is vague: which opcodes shift which register, whether the index register moves on a memory dump, how fast the CPU should run relative to the 60Hz timers. Test ROMs turned out to be the only honest way to settle those, and porting the same core to WebAssembly forced a clean split between the emulator and everything platform-shaped around it.",
       "featured": true,
-      "order": 1,
+      "order": 2,
       "tracks": ["game", "web"]
     },
     {
@@ -768,7 +890,7 @@
       ],
       "whatILearned": "Implementing the dialogue system taught me about the challenges in integrating sound with moving text, as well as timing the two together. The resulting system made in the jam period definitely has room for improvement, but it is a solid start that worked well in the final product. Re-using the architectural form of Akoya's node based system for cutscene exposed a weakness in it: since it has to use scene nodes, it can be prone to usability issues when including references to things outside the root of the sequence. This can be mitigated with more careful scene architecture or by transforming the system into a truly data-driven one where all the configuration lives on a single object",
       "featured": true,
-      "order": 2,
+      "order": 3,
       "tracks": ["game"]
     },
     {
@@ -875,7 +997,7 @@
       ],
       "whatILearned": "Keeping state machine transitions explicit and data-driven paid off immediately when a new enemy type was needed two days before the deadline. FMOD is powerful but its Godot support was limited enough to block a web build entirely, which is worth factoring in early. Mid-jam tool migrations are a real risk: the Tiled-to-Godot switch was the right long-term call, but it should be a deliberate day-one task rather than absorbed as scope creep. The water shader was a first step into GLSL as there is more to build on there.",
       "featured": true,
-      "order": 3,
+      "order": 4,
       "tracks": ["game"]
     },
     {
@@ -1036,7 +1158,7 @@
       ],
       "whatILearned": "Managing a large team under a one-week deadline is primarily a systems design problem: the game needs to be architected so that everyone can contribute in parallel without constant integration pain. The main lesson was that upfront system planning pays off disproportionately at this scale. Time invested on day one saves multiples later. The second half of the project was largely integration work, and the clearest takeaway is that more deliberate planning at the start would have made that phase significantly smoother. On the other hand, I was able to code a roguelike upgrade system that worked in a run-only setting as well as persistently, which was a great learning experience.",
       "featured": true,
-      "order": 4,
+      "order": 5,
       "tracks": ["game"]
     },
     {
@@ -1150,7 +1272,7 @@
       ],
       "whatILearned": "This was the first project where design ownership was the primary creative responsibility. The data-driven architecture meant the terminal could be extended without touching code, which proved valuable when scope grew post-jam. Working on localization via Unity's table and Google Sheet pipeline added a practical production skill that carries into larger projects.",
       "featured": true,
-      "order": 5,
+      "order": 6,
       "tracks": ["game"]
     },
     {
@@ -1231,7 +1353,7 @@
       ],
       "whatILearned": "The MVC pattern for turn-based systems was the key engineering insight here: the view sends commands to the controller, the controller updates the model, and the model emits a flat list of battle events for the view to replay in sequence. This decoupling makes the system straightforward to extend and naturally supports a client-server split if needed. Writing 8-bit era shaders and UI code was a satisfying exercise in deliberate platform constraints.",
       "featured": true,
-      "order": 6,
+      "order": 7,
       "tracks": ["game"]
     },
     {
@@ -1361,7 +1483,7 @@
       ],
       "whatILearned": "This project is where Godot became a genuine tool rather than an experiment. State machines, physics, tilemaps and more settled into reusable patterns that survived the engine upgrade to Godot 4. Designing unconventional abilities led to level design challenges where I needed to provide compelling uses as well as making the abilities easy to understand. Moves that felt obvious to me as the programmer were invisible to fresh players until the environment forced experimentation.",
       "featured": true,
-      "order": 7,
+      "order": 8,
       "tracks": ["game"]
     },
     {
@@ -1447,7 +1569,7 @@
       ],
       "whatILearned": "Remaking a classic is a useful design exercise precisely because you cannot take shortcuts: every mechanic has to be understood well enough to reproduce it accurately. Reverse-engineering how the original handled platform rows, enemy movement, and gap detection built an intuition for classic arcade design principles that is harder to acquire from reading about them.",
       "featured": true,
-      "order": 8,
+      "order": 9,
       "tracks": ["game"]
     },
     {
@@ -1589,7 +1711,7 @@
       ],
       "whatILearned": "This project introduced several technical challenges tackled for the first time: skeletal 2D animation, virtual cameras, parallax backgrounds, and event sequencing for cutscenes that occur mid-gameplay. The on-the-fly ability switching also required careful state management to keep transitions clean and responsive. Writing a public postmortem after release added a layer of reflection that sharpened the ability to assess design decisions critically.",
       "featured": true,
-      "order": 9,
+      "order": 10,
       "tracks": ["game"]
     },
     {
@@ -1693,7 +1815,7 @@
       ],
       "whatILearned": "A one-day jam demands a design that can be finished in one day. The main skill on display here is scope judgment: identifying a premise simple enough to build completely under the constraint, while still being coherent and fun. The team hit that target, which is the whole point of a short jam.",
       "featured": true,
-      "order": 10,
+      "order": 11,
       "tracks": ["game"]
     },
     {
@@ -1778,7 +1900,7 @@
       ],
       "whatILearned": "Reverse-engineering a classic game forces you to understand its systems at a fundamental level. The isometric cube-hopping, enemy routing, and color state logic all had to be understood precisely to reproduce them correctly. Finishing well ahead of schedule demonstrated that thorough problem decomposition matters more than time budgeted, and the professional opportunity that followed reinforced that publicly sharing quality work opens doors.",
       "featured": true,
-      "order": 11,
+      "order": 12,
       "tracks": ["game"]
     },
     {
@@ -1869,7 +1991,7 @@
       ],
       "whatILearned": "This was the first game jam experience at George Brown College. I learned that a simple, clearly scoped game can be built and shipped in one day if the design is disciplined from the start. Getting something complete and playable under that constraint is the whole goal.",
       "featured": true,
-      "order": 12,
+      "order": 13,
       "tracks": ["game"]
     },
     {
@@ -1958,7 +2080,7 @@
       ],
       "whatILearned": "The design was heavily inspired by Tetris Attack, which meant studying how that kind of grid-based interface is constructed before building it. The most technically satisfying outcome was a resolution-independent puzzle layout which is a non-trivial UI engineering problem when the grid has to feel tight and precise.",
       "featured": true,
-      "order": 13,
+      "order": 14,
       "tracks": ["game"]
     },
     {
@@ -2084,7 +2206,7 @@
       ],
       "whatILearned": "This was the first game jam experience. Working on-site with a team for three straight days under a hard deadline is a different discipline from solo or remote development. Communication is king, integration problems surface faster, and shipping something coherent requires constant alignment. The experience established the fundamentals of jam-paced teamwork that I carried into every subsequent jam.",
       "featured": true,
-      "order": 14,
+      "order": 15,
       "tracks": ["game"]
     },
     {
@@ -2173,7 +2295,7 @@
       ],
       "whatILearned": "The interesting design problem was making the app generic over media types without over-abstracting it before a second provider existed. Putting a narrow MediaProvider interface in front of TMDB, and normalizing everything to a shared shape with a per-medium metadata field, keeps the group and backlog layers unaware of where a title came from.\n\nThe authorization work was the other half. Instead of scattering permission checks, every group-scoped page and server action runs the same role guard, and it deliberately distinguishes needing to sign in from the resource not existing for you, so a private group's existence never leaks through the response.",
       "featured": true,
-      "order": 15
+      "order": 16
     },
     {
       "id": "movie-watchlist",
@@ -2252,7 +2374,7 @@
       ],
       "whatILearned": "Building this without a framework was the point. Handling fetch, rendering, and local-storage state by hand makes it obvious what React and friends are actually doing for you, and it keeps the whole app small enough to serve as static files from GitHub Pages.",
       "featured": true,
-      "order": 16
+      "order": 17
     },
     {
       "id": "color-scheme-generator",
@@ -2331,7 +2453,7 @@
       ],
       "whatILearned": "A deliberately small React project to get the fundamentals clean: typing an external API response properly, keeping the fetched scheme as the single source of truth for what gets rendered, and shipping a Vite build to static hosting.",
       "featured": true,
-      "order": 17
+      "order": 18
     },
     {
       "id": "pixijs-demo",
@@ -2421,7 +2543,7 @@
       ],
       "whatILearned": "A chance to refresh web development in a gamedev context. Building the scene management, texture atlases, tweens, particle system, and bundling from scratch on a fast timeline made clear how much of a game engine you end up re-implementing when the renderer is all you start with.",
       "featured": true,
-      "order": 18
+      "order": 19
     }
   ],
   "tracks": [
@@ -2465,7 +2587,7 @@
       "highlights": [
         "prodigy",
         "relay-climb",
-        "drury-lane-damage"
+        "blip-and-co"
       ],
       "sections": {
         "experience": {
