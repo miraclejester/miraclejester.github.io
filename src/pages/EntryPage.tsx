@@ -15,6 +15,7 @@ import Tag from "@/components/Tag";
 import Button from "@/components/Button";
 import MediaGallery from "@/components/MediaGallery";
 import Showcase from "@/components/Showcase";
+import EntryBackdrop from "@/components/EntryBackdrop";
 import DetailSidebar from "@/components/DetailSidebar";
 
 /** One heading + body block, so every detail section shares its rhythm. */
@@ -88,8 +89,9 @@ export default function EntryPage() {
     entry.media.screenshots.length > 0 || entry.media.videos.length > 0;
 
   return (
-    <main id="main-content" className="py-12 sm:py-16">
-      <Container>
+    <main id="main-content" className="relative overflow-x-clip py-12 sm:py-16">
+      <EntryBackdrop entry={entry} />
+      <Container className="relative">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

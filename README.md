@@ -108,7 +108,7 @@ one content width:
 - `Section` — vertical rhythm and the alternating tinted band
 
 Everything else composes those: `SiteHeader`, `SiteFooter`, `TrackToggle`, `TrackPicker`,
-`HomeHero` (the home hero: slanted rows of every entry's thumbnail and `media.preview` loop drifting behind the intro, with the track's `highlights` (up to three role or project ids, biggest first) spotlighted in front), `Showcase`,
+`HomeHero` (the home hero: slanted rows of every entry's thumbnail and `media.preview` loop drifting behind the intro, with the track's `highlights` (up to three role or project ids, biggest first) spotlighted in front), `Showcase`, `EntryBackdrop` (the entry's hero art, blurred and faint, behind the top of every detail page),
 `SectionHeader`, `Breadcrumb`, `EntryCard`, `EntryGrid`, `Tag`, `MediaGallery`, `Lightbox`
 (focus-trapped, Escape to close, scroll locked), `SkillsPanel`, `DetailSidebar`, `Button`,
 `HashScroll`.
