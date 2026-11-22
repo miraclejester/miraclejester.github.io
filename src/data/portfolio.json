@@ -451,12 +451,12 @@
       "kind": "project",
       "title": "Relay Climb",
       "role": "Sole Developer",
-      "tagline": "One climber shared by everyone online. Each player gets a 30-second turn while everyone else watches live and pays to help or sabotage them.",
-      "summary": "A massively shared charge-jump climbing game on a deterministic TypeScript sim, with one authoritative Node.js room on Fly.io, Postgres turn logs on Supabase, and live spectating over WebSocket.",
+      "tagline": "One climber shared by a whole subreddit. Each player gets a 30-second turn to jump it higher, and wherever they leave it is where the next player starts.",
+      "summary": "A Reddit app (Devvit Web) where each post is one shared climber. A deterministic TypeScript sim lets the server replay and check every turn, with Redis storage, live spectating over Reddit's realtime channel, and a daily recap post for each climb.",
       "description": [
-        "Players take 30-second turns climbing one shared 3,500 m mountain, each inheriting the climber exactly where the last left it. Spectators earn Influence by watching and spend it on crowdfunded gusts and handholds, or on wind, ice and fog.",
-        "The sim is deterministic, so a turn is just a stream of per-tick inputs. The climber's browser predicts with no input lag, a single authoritative room replays every input and never trusts a position, and spectators replay the same codes a few ticks behind live. Every turn is logged, so any fall replays exactly.",
-        "Built with Claude Code: I scoped the milestones, delegated the implementation, and reviewed the output at each milestone gate."
+        "Players take 30-second turns climbing one shared tower inside a Reddit post, each inheriting the climber exactly where the last left it. Everyone else watches live, queues for the next turn, and calls whether it will end higher or lower. Every 50 m the climber gains, a camp is set in that player's name, and a fall never goes below it.",
+        "The sim is deterministic, so a turn is just a stream of per-tick inputs. The player's device plays with no input lag, spectators replay the same inputs live, and the server replays every turn and saves its own result, so changing the game in the browser can't cheat it. Every turn is stored, so any turn replays exactly and moderators can undo one.",
+        "It began as a standalone web game on its own server and moved to Reddit, where players need nothing but a Reddit account. The game code now lives in a shared package used by the Reddit app and an early Discord Activity. Built with Claude Code: I scoped the milestones, delegated the implementation, and reviewed the output at each milestone gate."
       ],
       "genre": "Online Multiplayer / Platformer",
       "engineFamily": "web",
@@ -466,33 +466,32 @@
       "sortDate": "2026-10",
       "year": 2026,
       "platforms": [
+        "Reddit",
         "Web",
-        "Mobile Web"
+        "iOS",
+        "Android"
       ],
       "techStack": [
         "TypeScript",
-        "Vite",
+        "Devvit Web",
         "Node.js",
-        "WebSockets",
-        "PostgreSQL",
-        "Supabase",
-        "Fly.io",
-        "Docker",
+        "Redis",
+        "esbuild",
         "Vitest",
-        "ffmpeg",
+        "npm workspaces",
         "Claude Code"
       ],
       "highlights": [
-        "One machine, on purpose: the game is one in-memory room, so splitting it would only add coordination. The climb saves every 10 s and on shutdown, so a deploy costs players a few seconds and a reconnect.",
-        "State hashes catch desyncs: the server hashes the sim state for each 50 ms batch. The climber rolls back on a mismatch, spectators verify every batch, and both report it to the server log.",
-        "Reconnects keep your place: 5 s heartbeats detect dead connections, the server settles a climber who goes silent mid-turn, and a returning client rejoins the rotation by itself.",
-        "Load test on the production machine, 500 clients for 10 minutes: 88 MB, 11–13% CPU, zero desyncs across 201,372 tick deliveries. Tick delay was 1 ms p95 when bots and server shared a clock, and 1–2 ms p95 at 2,000 clients."
+        "The server is the referee: it replays every turn's inputs on the same sim and saves its own result. A spike came first, to check that hold-to-charge works in the Reddit apps and that the Devvit server's replay matches desktop, iOS and Android hash for hash.",
+        "One rope per climb: starting a turn takes it, and it frees after 8 s without input. The next request settles a lapsed turn by replaying the input that arrived, and the queue gives whoever is next 20 s to take the rope.",
+        "Made for a daily community game: 3 turns per player per day (moderators set 1 to 50), streak bonuses, predictions that bank extra turns, and a \"Day N\" recap post for each climb just after midnight UTC.",
+        "Moderator tools and data care: undo a turn, give turns and see 14 days of player stats. Turn records drop user ids after 30 days and go after 90, and deleting a post deletes everything stored for that climb."
       ],
       "features": [
-        "Watch the live climb with no sign-up, then join the rotation",
-        "Help and sabotage pots, and crowd-built camps that catch falls",
-        "Replays of big falls, a height history chart and a Hall of Shame",
-        "Keyboard and touch controls, plus solo practice with live physics tuning"
+        "Watch any climb live in its post, and take a turn with just a Reddit account",
+        "A turn queue, higher-or-lower predictions, and camps that catch falls",
+        "Daily turns, streak bonuses and a daily recap post for each climb",
+        "Touch and keyboard controls, an interactive tutorial, and solo practice on random towers"
       ],
       "jam": null,
       "team": {
@@ -508,47 +507,55 @@
       "media": {
         "hero": {
           "src": "/media/projects/relay-climb/hero.webp",
-          "alt": "Relay Climb: watching the shared climb live, with the climber on the first ledges, the height record and the Join the climb panel"
+          "alt": "Relay Climb's title screen in a Reddit post: the title over a dusk sky, the climber hopping up ledges, and the Take a turn, Watch and How to play buttons beside the last climber's sign"
         },
         "thumb": "/media/thumbs/relay-climb.webp",
         "preview": "/media/projects/relay-climb/loop.mp4",
         "screenshots": [
           {
             "src": "/media/projects/relay-climb/s1.webp",
-            "alt": "The history page: a chart of the height after every turn and the Hall of Shame listing the biggest falls"
+            "alt": "The post's tower screen: the climb's height and progress to the 3,500 m summit, the camp that catches falls, and the climber on a miniature mountain"
           },
           {
             "src": "/media/projects/relay-climb/s2.webp",
-            "alt": "Solo practice mode with the live tuning panel for gravity, jump speeds and ice physics"
+            "alt": "A turn in progress on desktop: the climber mid-jump between ledges, with the height, the turn timer and the player's name"
+          },
+          {
+            "src": "/media/projects/relay-climb/s3.webp",
+            "alt": "A turn on a phone, with the touch controls: left, right and hold to jump"
+          },
+          {
+            "src": "/media/projects/relay-climb/s4.webp",
+            "alt": "The interactive tutorial's first step on its practice wall: hold right to walk to the flag"
           }
         ],
         "videos": [],
         "showcase": [
           {
             "type": "video",
-            "src": "/media/projects/relay-climb/turn.mp4",
-            "poster": "/media/projects/relay-climb/turn-poster.webp",
-            "alt": "A real turn from the live climb, replayed from its turn log: climbing past 266 m, then a 76 m fall",
-            "label": "Watch a turn",
-            "caption": "A real turn from the live climb, replayed from its turn log by the game's own renderer, ending in a 76 m fall."
+            "src": "/media/projects/relay-climb/title.mp4",
+            "poster": "/media/projects/relay-climb/hero.webp",
+            "alt": "Relay Climb's title screen in a Reddit post: the title pops in and the climber hops up endless ledges above the Take a turn and Watch buttons",
+            "label": "Title screen",
+            "caption": "What a climb post shows in the Reddit feed: the title screen, the last climber and your turns left today."
           },
           {
             "type": "image",
             "src": "/media/projects/relay-climb/architecture.webp",
-            "alt": "Architecture: climber and spectator browsers connect over WebSocket to one authoritative room on a single Fly.io machine, which logs turns to Postgres on Supabase, with a separate clip worker alongside",
+            "alt": "Architecture: the climber's device sends input chunks to the Devvit app server, which replays them, stores turns in Redis and relays them to spectators over Reddit's realtime channel, with a daily scheduled job posting recaps",
             "label": "Architecture",
-            "caption": "Browsers talk WebSocket to a single authoritative room, which logs every turn to Postgres. A separate worker can turn falls into clips. Click to enlarge."
+            "caption": "The climber's device sends its inputs to the app server on Reddit, which replays them, stores every turn in Redis and relays them live to spectators. Click to enlarge."
           }
         ]
       },
       "links": [
         {
-          "label": "Play in browser",
-          "href": "https://relay-climb-miraclejester.fly.dev/",
-          "kind": "demo"
+          "label": "Play on Reddit",
+          "href": "https://www.reddit.com/r/relayClimb/",
+          "kind": "play"
         }
       ],
-      "whatILearned": "Making the sim deterministic reduced a turn to its inputs, and validation, rollback, exact spectating and replays all followed from that. The harder problems were social: keeping turns fair as the crowd grows and giving spectators something to do.\n\nSource available on request, happy to walk through the code.",
+      "whatILearned": "Making the sim deterministic reduced a turn to its inputs, and validation, live spectating, replays and undo all followed from that. It is also what made the game easy to move from its own server to Reddit: only the platform code changed. The harder problems were social: keeping turns fair as the crowd grows and giving players a reason to come back each day.\n\nSource available on request, happy to walk through the code.",
       "featured": true,
       "order": 0,
       "tracks": ["game", "web"]
