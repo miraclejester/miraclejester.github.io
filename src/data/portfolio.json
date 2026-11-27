@@ -2217,6 +2217,122 @@
       "tracks": ["game"]
     },
     {
+      "id": "poolstock",
+      "kind": "project",
+      "tracks": ["web"],
+      "title": "Poolstock",
+      "role": "Sole Developer",
+      "tagline": "A Shopify app that lets singles, multipacks and bundles sell from one shared stock count.",
+      "summary": "A public Shopify App Store app, built solo from first spike to launch in about two weeks. Merchants link variants to a shared pool, and Shopify itself enforces the pool at checkout, so two shoppers can never buy the last units.",
+      "description": [
+        "Plenty of shops sell the same physical stock several ways: a single card and a 3-pack from one stack, or 250 g, 500 g and 1 kg bags from one sack of coffee. Shopify counts each variant's stock separately, so a shop has to guess how to split it and either oversells or hides stock it has. Poolstock links those variants to one pool. Each variant uses a set number of units, keeps its own price, and Shopify shows what each one can really sell.",
+        "Rather than mirror stock with webhooks, which leaves a window for two checkouts to race, Poolstock builds on Shopify's own inventory. Each pool is a hidden one-variant product, and each pooled variant becomes a fixed bundle whose single component is that pool variant times its units, so Shopify computes sellable counts and blocks oversells at checkout itself. Around that sit a safety buffer, low-stock and oversold emails, a per-pool history with undo, a health check that repairs broken links, sales and refunds reported by variant, and three billing plans.",
+        "It is an embedded React Router app on Shopify's Admin GraphQL API and Polaris web components, with Prisma over PostgreSQL, deployed with Docker on Render. It launched on the Shopify App Store on November 27, 2026."
+      ],
+      "genre": "Shopify App",
+      "engineFamily": "web",
+      "status": "released",
+      "statusLabel": "Released",
+      "dateLabel": "November 2026",
+      "sortDate": "2026-11",
+      "year": 2026,
+      "platforms": [
+        "Shopify App Store",
+        "Web"
+      ],
+      "techStack": [
+        "React Router",
+        "TypeScript",
+        "React",
+        "Shopify Admin GraphQL API",
+        "Shopify Functions",
+        "Polaris",
+        "Prisma",
+        "PostgreSQL",
+        "Vitest",
+        "Docker",
+        "Render",
+        "Playwright"
+      ],
+      "highlights": [
+        "Oversell protection delegated to Shopify itself: each pooled variant is written as a fixed bundle over a hidden pool product, so concurrent checkouts are arbitrated by Shopify's inventory, not by a webhook racing the next order",
+        "Started from a spike on the alternative design, webhook stock sync plus a cart-validation Shopify Function that fails open, and kept it behind a flag as a fallback for stores that can't use bundles",
+        "A health check compares every recorded link with Shopify and repairs drift, triggered by product webhooks, a scheduled scan and a Check now button",
+        "An audit log records every stock and link change with before and after values, powering per-pool history with undo; webhook ids are unique keys, so retries and duplicate deliveries are no-ops",
+        "Its own sales report built from order line-item groups, because Shopify's reports credit the hidden pool product rather than the variant the shopper bought, with refunds netted in the period they happen",
+        "Business rules (plans, buffers, alert thresholds, link repair, sales maths) live in pure core modules covered by Vitest unit tests, with thin server modules around them for Shopify and the database",
+        "A scripted reviewer screencast: Playwright drives real Chrome through ten scenes, including two shoppers racing for the last 3-pack, then ffmpeg cuts, narrates and captions the take"
+      ],
+      "features": [
+        "Shared stock pools across singles, multipacks and bundles",
+        "Units per variant, like 3 for a 3-pack, with variant prices unchanged",
+        "Safety buffer held back in Shopify's safety stock",
+        "Low-stock and oversold email alerts",
+        "Sales and refunds reported by pooled variant",
+        "Pool history with undo for stock and link changes",
+        "Free, Standard and Pro plans through Shopify Billing, with a 14-day trial",
+        "Guided removal that gives each variant its own stock before uninstalling"
+      ],
+      "jam": null,
+      "team": {
+        "composition": "Solo",
+        "credits": [
+          {
+            "name": "Jose Montenegro",
+            "role": "Sole Developer",
+            "url": null
+          }
+        ]
+      },
+      "media": {
+        "hero": {
+          "src": "/media/projects/poolstock/hero.webp",
+          "alt": "Poolstock's overlapping-circles logo beside a pool's variants table: a single uses 1 unit, a 3-pack 3 and a 6-pack 6, each linked and showing what it can sell now"
+        },
+        "thumb": "/media/thumbs/poolstock.webp",
+        "preview": "/media/projects/poolstock/loop.mp4",
+        "showcase": [
+          {
+            "type": "video",
+            "src": "/media/projects/poolstock/race.mp4",
+            "poster": "/media/projects/poolstock/race-poster.webp",
+            "alt": "Two shoppers check out the last 3-pack side by side: the first order is confirmed, and the second shopper gets Shopify's out of stock message",
+            "label": "No overselling",
+            "caption": "Two shoppers race for the last 3-pack. Shopify confirms one order and turns the other away, because the pool is enforced by Shopify's own inventory."
+          }
+        ],
+        "screenshots": [
+          {
+            "src": "/media/projects/poolstock/s1.webp",
+            "alt": "The Pools dashboard: a low-stock warning, three pools with their available, committed and safety stock, each variant's units and sellable count, and the Create a pool form"
+          },
+          {
+            "src": "/media/projects/poolstock/s2.webp",
+            "alt": "A pool's settings: its stock counts, a field to set available stock, the units held back as a safety buffer, and the low-stock email threshold"
+          },
+          {
+            "src": "/media/projects/poolstock/s3.webp",
+            "alt": "A pool's variants: Single, 3-pack and 6-pack with their units each, what each can sell now and their link status, above the rename field and the pool's history"
+          },
+          {
+            "src": "/media/projects/poolstock/s4.webp",
+            "alt": "The Sales by pooled variant report for the last 30 days: orders, sold, refunded, pool units used and net sales for each variant"
+          }
+        ],
+        "videos": []
+      },
+      "links": [
+        {
+          "label": "Shopify App Store",
+          "href": "https://apps.shopify.com/stockmeld-1",
+          "kind": "store"
+        }
+      ],
+      "whatILearned": "",
+      "featured": true,
+      "order": 16
+    },
+    {
       "id": "so-club",
       "kind": "project",
       "tracks": ["web"],
@@ -2302,7 +2418,7 @@
       ],
       "whatILearned": "The interesting design problem was making the app generic over media types without over-abstracting it before a second provider existed. Putting a narrow MediaProvider interface in front of TMDB, and normalizing everything to a shared shape with a per-medium metadata field, keeps the group and backlog layers unaware of where a title came from.\n\nThe authorization work was the other half. Instead of scattering permission checks, every group-scoped page and server action runs the same role guard, and it deliberately distinguishes needing to sign in from the resource not existing for you, so a private group's existence never leaks through the response.",
       "featured": true,
-      "order": 16
+      "order": 17
     },
     {
       "id": "movie-watchlist",
@@ -2381,7 +2497,7 @@
       ],
       "whatILearned": "Building this without a framework was the point. Handling fetch, rendering, and local-storage state by hand makes it obvious what React and friends are actually doing for you, and it keeps the whole app small enough to serve as static files from GitHub Pages.",
       "featured": true,
-      "order": 17
+      "order": 18
     },
     {
       "id": "color-scheme-generator",
@@ -2460,7 +2576,7 @@
       ],
       "whatILearned": "A deliberately small React project to get the fundamentals clean: typing an external API response properly, keeping the fetched scheme as the single source of truth for what gets rendered, and shipping a Vite build to static hosting.",
       "featured": true,
-      "order": 18
+      "order": 19
     },
     {
       "id": "pixijs-demo",
@@ -2550,7 +2666,7 @@
       ],
       "whatILearned": "A chance to refresh web development in a gamedev context. Building the scene management, texture atlases, tweens, particle system, and bundling from scratch on a fast timeline made clear how much of a game engine you end up re-implementing when the renderer is all you start with.",
       "featured": true,
-      "order": 19
+      "order": 20
     }
   ],
   "tracks": [
@@ -2567,7 +2683,7 @@
       "highlights": [
         "prodigy",
         "relay-climb",
-        "so-club"
+        "poolstock"
       ],
       "sections": {
         "experience": {
